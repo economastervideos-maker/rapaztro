@@ -1,0 +1,282 @@
+/* VARIABLES Y RESET BÁSICO */
+:root {
+    --color-primary: #FF3A00; /* Naranja/Rojo energético */
+    --color-secondary: #00FFC0; /* Cian neón */
+    --color-dark: #121212;
+    --color-light: #f5f5f5;
+    --color-text: #ffffff;
+    --font-heading: 'Montserrat', sans-serif;
+    --font-body: 'Roboto', sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-body);
+    line-height: 1.6;
+    color: var(--color-text);
+    background-color: var(--color-dark);
+    scroll-behavior: smooth;
+}
+
+/* UTILIDADES */
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.section-padded {
+    padding: 80px 0;
+    text-align: center;
+}
+
+h2 {
+    font-family: var(--font-heading);
+    font-size: 2.5em;
+    margin-bottom: 30px;
+    color: var(--color-secondary);
+    text-transform: uppercase;
+}
+
+.section-intro {
+    font-size: 1.1em;
+    margin-bottom: 50px;
+}
+
+/* BOTONES */
+.btn-primary, .btn-secondary {
+    display: inline-block;
+    padding: 12px 30px;
+    margin-top: 20px;
+    border-radius: 5px;
+    text-decoration: none;
+    font-family: var(--font-heading);
+    font-weight: 700;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+.btn-primary {
+    background-color: var(--color-primary);
+    color: var(--color-text);
+    border: 2px solid var(--color-primary);
+}
+
+.btn-primary:hover {
+    background-color: var(--color-secondary);
+    color: var(--color-dark);
+    border-color: var(--color-secondary);
+}
+
+.btn-secondary {
+    background-color: transparent;
+    color: var(--color-secondary);
+    border: 2px solid var(--color-secondary);
+}
+
+.btn-secondary:hover {
+    background-color: var(--color-secondary);
+    color: var(--color-dark);
+}
+
+/* 1. HEADER */
+.header {
+    background-color: rgba(18, 18, 18, 0.95); /* Semi-transparente */
+    padding: 15px 0;
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+}
+
+.header .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-family: var(--font-heading);
+    font-size: 1.8em;
+    color: var(--color-primary);
+}
+
+.header nav ul {
+    list-style: none;
+    display: flex;
+}
+
+.header nav ul li a {
+    color: var(--color-text);
+    text-decoration: none;
+    padding: 10px 15px;
+    transition: color 0.3s;
+    text-transform: uppercase;
+    font-weight: 700;
+}
+
+.header nav ul li a:hover {
+    color: var(--color-secondary);
+}
+
+/* 2. SECCIÓN HERO */
+.hero {
+    height: 100vh;
+    background: url('hero-dj.jpg') no-repeat center center/cover; /* Reemplazar con tu propia imagen */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding-top: 80px; /* Para evitar que el header lo cubra */
+}
+
+.hero-overlay {
+    background-color: rgba(0, 0, 0, 0.6);
+    padding: 50px;
+    border-radius: 10px;
+    max-width: 800px;
+}
+
+.hero h2 {
+    font-size: 4em;
+    margin-bottom: 10px;
+    color: var(--color-secondary);
+    text-shadow: 0 0 10px rgba(0, 255, 192, 0.8);
+}
+
+.hero p {
+    font-size: 1.5em;
+    margin-bottom: 30px;
+    font-weight: 400;
+}
+
+/* 3. SECCIÓN BIO */
+.bio-content {
+    display: flex;
+    gap: 50px;
+    align-items: center;
+    text-align: left;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.bio-text {
+    flex: 2;
+    font-size: 1.1em;
+}
+
+.bio-text p {
+    margin-bottom: 15px;
+    color: var(--color-light);
+}
+
+.bio-content img {
+    flex: 1;
+    max-width: 300px;
+    border-radius: 10px;
+    border: 3px solid var(--color-primary);
+    box-shadow: 0 0 20px rgba(255, 58, 0, 0.5);
+}
+
+/* 4. SECCIÓN MÚSICA */
+.music-section {
+    background-color: #202020;
+}
+
+.track-list {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 30px;
+    margin-bottom: 40px;
+}
+
+/* 5. SECCIÓN CONTACTO Y FORMULARIO DE LEADS */
+.contact-section {
+    background-color: var(--color-dark);
+}
+
+.lead-form {
+    max-width: 500px;
+    margin: 0 auto;
+    padding: 30px;
+    background-color: #282828;
+    border-radius: 8px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.4);
+    text-align: left;
+    border-left: 5px solid var(--color-secondary);
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.lead-form label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: 700;
+    color: var(--color-secondary);
+}
+
+.lead-form input[type="text"],
+.lead-form input[type="email"],
+.lead-form input[type="tel"] {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 3px;
+    background-color: #383838;
+    color: var(--color-text);
+    box-sizing: border-box;
+    font-size: 1em;
+}
+
+.btn-submit {
+    display: block;
+    width: 100%;
+    padding: 15px;
+    border: none;
+    background-color: var(--color-primary);
+    color: var(--color-text);
+    font-size: 1.1em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    border-radius: 3px;
+    font-family: var(--font-heading);
+    font-weight: 700;
+}
+
+.btn-submit:hover {
+    background-color: var(--color-secondary);
+    color: var(--color-dark);
+}
+
+/* 6. FOOTER */
+footer {
+    background-color: #0a0a0a;
+    padding: 20px 0;
+    font-size: 0.9em;
+    text-align: center;
+}
+
+footer .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.social-links a {
+    color: var(--color-light);
+    text-decoration: none;
+    margin-left: 15px;
+    transition: color 0.3s;
+}
+
+.social-links a:hover {
+    color: var(--color-primary);
+}
